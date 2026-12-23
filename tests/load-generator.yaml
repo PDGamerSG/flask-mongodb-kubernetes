@@ -1,0 +1,20 @@
+# Each pod sends requests to the Flask app without stopping
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: load-generator
+  namespace: flask-mongo
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: load-generator
+  template:
+    metadata:
+      labels:
+        app: load-generator
+    spec:
+      containers:
+        - name: load
+          image: busybox:1.37
+          command: ["sh", "-c", "while true; do wget -q -O /dev/null http://flask-app/; done"]

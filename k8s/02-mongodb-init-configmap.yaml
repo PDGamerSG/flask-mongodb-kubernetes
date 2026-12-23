@@ -1,0 +1,13 @@
+# Creates the database user for Flask when MongoDB starts for the first time
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mongodb-init
+  namespace: flask-mongo
+data:
+  create-app-user.js: |
+    db.getSiblingDB("flask_db").createUser({
+      user: process.env.APP_USERNAME,
+      pwd: process.env.APP_PASSWORD,
+      roles: [{ role: "readWrite", db: "flask_db" }]
+    });
